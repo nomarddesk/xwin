@@ -9,7 +9,7 @@ Standalone Python 3.12 / aiogram worker with SQLite. This is a different bot fro
 5. MAX_REMINDERS defaults to 3 complete rounds. Use a limited campaign duration; /stop ends reminders.
 
 ## Flow
-/start -> Turkish / English -> Yes, interested (implied eligibility confirmation) -> withdrawal screenshot and conditional offer information (₺100 / ₺400) -> permanent signup message -> 12 seconds later game photo and information. Older transient messages are deleted after replacement succeeds. The signup message is protected from ordinary cleanup. Telegram's message-deletion limits apply. Actual link clicks or registrations are not tracked.
+/start -> Turkish / English -> Yes, interested (implied eligibility confirmation) -> withdrawal screenshot and new-user launch offer (₺100 deposit / ₺400 welcome bonus, as supplied by the operator; terms apply) -> permanent signup message -> 12 seconds later game photo and information. Older transient messages are deleted after replacement succeeds. The signup message is protected from ordinary cleanup. Telegram's message-deletion limits apply. Actual link clicks or registrations are not tracked.
 Follow-up opt-out is noted before interest selection and enabled automatically after the eligible user finishes the game-information screen. Each round has four messages, approximately three seconds apart, then the next round is scheduled four hours after delivery. Users can unsubscribe at any time with /stop. State persists in SQLite, and a slow chat cannot block other users. No catch-up flood after downtime.
 
 ## Test
