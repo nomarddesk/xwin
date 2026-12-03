@@ -1,17 +1,23 @@
+import os
 import logging
-from telegram import Update, InlineKeyboardButton, InlineKeyboardMarkup, InputFile
+from telegram import Update, InlineKeyboardButton, InlineKeyboardMarkup
 from telegram.ext import Application, CommandHandler, CallbackQueryHandler, ContextTypes
 
 # Enable logging
-logging.basicConfig(format="%(asctime)s - %(name)s - %(levelname)s - %(message)s", level=logging.INFO)
+logging.basicConfig(
+    format="%(asctime)s - %(name)s - %(levelname)s - %(message)s", level=logging.INFO
+)
 logging.getLogger("httpx").setLevel(logging.WARNING)
 logger = logging.getLogger(__name__)
 
 # --- CONFIGURATION ---
-TOKEN = "YOUR_BOT_TOKEN_HERE"  # Replace with your actual bot token
+# Reads the token from the cloud environment variable (Railway/Render)
+# It falls back to the placeholder if run locally without the variable set.
+TOKEN = os.environ.get("TELEGRAM_TOKEN", "YOUR_BOT_TOKEN_HERE")
+
 SIGNUP_LINK = "https://t2m.co/xwintelegram"
-WITHDRAW_IMG = "withdraw.jpg"  # The image with the 14,000 withdrawal
-GAME_IMG = "game.jpg"          # The 40 Burning Hot image
+WITHDRAW_IMG = "withdraw.jpg"  # Ensure this image is in your repo
+GAME_IMG = "game.jpg"          # Ensure this image is in your repo
 
 # --- LANGUAGE TEXTS ---
 TEXTS = {
@@ -40,7 +46,7 @@ TEXTS = {
 # --- HANDLERS ---
 
 async def start(update: Update, context: ContextTypes.DEFAULT_TYPE):
-    """Sends the language selection keyboard."""
+    """Sends the language selection keyboard when /start is used."""
     keyboard = [
         [
             InlineKeyboardButton("🇬🇧 English", callback_data="lang_en"),
@@ -59,6 +65,7 @@ async def language_callback(update: Update, context: ContextTypes.DEFAULT_TYPE):
     query = update.callback_query
     await query.answer()
     
+    # Extract language from callback data (lang_en or lang_tr)
     lang = query.data.split("_")[1]
     context.user_data["lang"] = lang
     t = TEXTS[lang]
@@ -87,35 +94,47 @@ async def interested_callback(update: Update, context: ContextTypes.DEFAULT_TYPE
         logger.warning(f"Could not delete message: {e}")
 
     # 2. Send the Withdrawal Image and Promo Text
-    with open(WITHDRAW_IMG, 'rb') as photo:
-        await context.bot.send_photo(
-            chat_id=query.message.chat_id,
-            photo=photo,
-            caption=t["deposit_text"]
-        )
+    try:
+        with open(WITHDRAW_IMG, 'rb') as photo:
+            await context.bot.send_photo(
+                chat_id=query.message.chat_id,
+                photo=photo,
+                caption=t["deposit_text"]
+            )
+    except FileNotFoundError:
+        logger.error(f"Image {WITHDRAW_IMG} not found. Sending text only.")
+        await context.bot.send_message(chat_id=query.message.chat_id, text=t["deposit_text"])
 
-    # 3. Send the Signup Link as a separate message (This will NOT disappear)
+    # 3. Send the Signup Link as a SEPARATE message (This will NOT disappear)
     signup_keyboard = [[InlineKeyboardButton(t["signup_btn"], url=SIGNUP_LINK)]]
     await context.bot.send_message(
         chat_id=query.message.chat_id,
         text="🔗 **Registration Link** / **Kayıt Linki**",
-        reply_markup=InlineKeyboardMarkup(signup_keyboard)
+        reply_markup=InlineKeyboardMarkup(signup_keyboard),
+        parse_mode="Markdown"
     )
 
     # 4. Send the Game Image and Instructions
-    with open(GAME_IMG, 'rb') as photo:
-        await context.bot.send_photo(
-            chat_id=query.message.chat_id,
-            photo=photo,
-            caption=f"<b>{t['game_text']}</b>\n\n{t['instructions']}",
+    try:
+        with open(GAME_IMG, 'rb') as photo:
+            await context.bot.send_photo(
+                chat_id=query.message.chat_id,
+                photo=photo,
+                caption=f"<b>{t['game_text']}</b>\n\n{t['instructions']}",
+                parse_mode="HTML"
+            )
+    except FileNotFoundError:
+        logger.error(f"Image {GAME_IMG} not found. Sending text only.")
+        await context.bot.send_message(
+            chat_id=query.message.chat_id, 
+            text=f"<b>{t['game_text']}</b>\n\n{t['instructions']}", 
             parse_mode="HTML"
         )
 
     # 5. Schedule a Follow-up Reminder (e.g., 15 minutes = 900 seconds)
-    # You can change 900 to 3600 for 1 hour, etc.
     context.job_queue.run_once(
         send_reminder,
-        when=900,
+        when=900, 
         chat_id=query.message.chat_id,
         data={"lang": lang}
     )
@@ -137,6 +156,11 @@ async def send_reminder(context: ContextTypes.DEFAULT_TYPE):
 
 def main():
     """Start the bot."""
+    if TOKEN == "YOUR_BOT_TOKEN_HERE" or not TOKEN:
+        logger.error("CRITICAL ERROR: No TELEGRAM_TOKEN found in environment variables.")
+        return
+
+    # Create the Application and pass it your bot's token.
     app = Application.builder().token(TOKEN).build()
 
     # Handlers
@@ -145,7 +169,7 @@ def main():
     app.add_handler(CallbackQueryHandler(interested_callback, pattern="^interested$"))
 
     # Run the bot
-    logger.info("Bot is running...")
+    logger.info("Bot is starting up and polling...")
     app.run_polling(allowed_updates=Update.ALL_TYPES)
 
 if __name__ == "__main__":
