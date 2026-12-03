@@ -34,44 +34,43 @@ locks = WeakValueDictionary()
 
 COPY = {
 'en': {
- 'welcome': '<b>Explore Xwin this weekend</b>\n\nFor adults of legal gambling age in jurisdictions where the operator is authorized. Gambling is not a way to earn income. Selecting Yes and confirming eligibility enables a limited series of four-hour follow-ups; use /stop to opt out.',
+ 'welcome': '<b>You’re 1 click away from exploring Xwin this weekend!</b>\nLegal-age users in authorized markets only. /stop cancels follow-ups.',
  'interest': "Yes, I'm interested",
- 'age': 'Before continuing, confirm you are of legal gambling age and are in a jurisdiction where this operator may legally offer online casino games. This offer is not for users in Türkiye.',
  'eligible': 'I confirm',
  'decline': 'Exit',
  'declined': 'You have exited. No follow-ups will be sent.',
- 'offer': '<b>Offer information</b>\n\nAdvertised offer: ₺100 deposit and ₺400 bonus. Check the operator’s current eligibility, wagering and withdrawal terms before depositing. An immediate deposit withdrawal is not guaranteed.\n\nSupplied withdrawal screenshot; not independently verified and not a prediction of your result.',
- 'signup': '<b>Signup information</b>\n\nRead the terms before registering. Keep this link for reference.',
+ 'offer': '<b>₺100 deposit + advertised ₺400 BONUS! 🎁</b>\n\nCheck the current bonus, wagering and withdrawal conditions before depositing. Deposit withdrawal is subject to terms.\n\nSupplied withdrawal screenshot — unverified example.',
+ 'signup': '<b>Sign up / view terms</b>\nKeep this link for reference.',
  'signup_off': '<b>Signup unavailable.</b>\nThe offer and operator authorization have not been verified.',
- 'signup_btn': 'View signup and terms',
- 'game': '<b>Have you registered? Game information: 40 Burning Hot</b>\n\nAmusnet’s five-reel slot has 40 fixed paylines. Results are chance-based; changing stakes or waiting five seconds does not unlock a verified winning mode. You can lose your deposit. Set a limit and do not chase losses.',
+ 'signup_btn': 'Sign up',
+ 'game': '<b>Have you registered? Discover 40 Burning Hot!</b>\n\n5 reels. 40 fixed paylines. Outcomes are chance-based; no stake sequence or waiting time guarantees a win.',
  'reminder_offer': 'Would you like optional follow-ups every four hours? You can stop at any time.',
  'reminder_yes': 'Enable follow-ups', 'reminder_no': 'No thanks',
  'enabled': 'Follow-ups enabled. Use /stop anytime.',
  'stopped': 'Follow-ups stopped.',
- 'reminders': ('Hi!', 'Still interested in the information?', 'Remember to check the terms and your limits.', 'The signup information is above. No pressure to play.'),
+ 'reminders': ('Hey,', 'Hello, are you online?', 'Still interested in Xwin?', 'Signup information is above.'),
  'test': 'Complete the information flow first to test your own reminder.',
  'stop_btn': 'Stop follow-ups',
 },
 'tr': {
- 'welcome': '<b>Bu hafta sonu Xwin’i keşfedin</b>\n\nYalnızca yasal kumar yaşındaki ve işletmecinin faaliyet iznine sahip olduğu bölgelerdeki yetişkinler içindir. Kumar bir gelir elde etme yöntemi değildir. Evet’i seçip uygunluğunuzu onayladığınızda dört saatte bir, sınırlı sayıda hatırlatma alırsınız. Durdurmak için /stop yazın.',
+ 'welcome': '<b>Bu hafta sonu Xwin’i keşfetmeye 1 tık uzaktasınız!</b>\nYalnızca yasal yaştaki ve izinli bölgelerdeki kullanıcılar. Hatırlatmaları durdurmak için /stop.',
  'interest': 'Evet, ilgileniyorum',
- 'age': 'Devam etmeden önce yasal kumar yaşında olduğunuzu ve işletmecinin çevrim içi casino hizmeti sunmasının yasal olduğu bir bölgede bulunduğunuzu onaylayın. Bu teklif Türkiye’deki kullanıcılar için değildir.',
  'eligible': 'Onaylıyorum',
  'decline': 'Çıkış',
  'declined': 'Çıkış yaptınız. Hatırlatma gönderilmeyecek.',
- 'offer': '<b>Teklif bilgileri</b>\n\nDuyurulan teklif: ₺100 yatırım ve ₺400 bonus. Yatırım yapmadan önce güncel katılım, çevrim ve para çekme koşullarını inceleyin. Yatırılan paranın hemen çekilebileceği garanti edilmez.\n\nPaylaşılan para çekme görseli bağımsız olarak doğrulanmamıştır ve sizin sonucunuzu göstermez.',
- 'signup': '<b>Kayıt bilgileri</b>\n\nKayıt olmadan önce koşulları okuyun. Bu bağlantıyı daha sonra kullanabilirsiniz.',
+ 'offer': '<b>₺100 yatırım + duyurulan ₺400 BONUS! 🎁</b>\n\nYatırım yapmadan önce güncel bonus, çevrim ve para çekme koşullarını inceleyin. Para çekme işlemleri koşullara tabidir.\n\nPaylaşılan para çekme görseli — doğrulanmamış örnek.',
+ 'signup': '<b>Kayıt ol / koşulları incele</b>\nBu bağlantıyı daha sonra kullanabilirsiniz.',
  'signup_off': '<b>Kayıt kullanılamıyor.</b>\nTeklif ve işletmecinin faaliyet izni doğrulanmadı.',
- 'signup_btn': 'Kayıt ve koşulları incele',
- 'game': '<b>Kayıt oldunuz mu? Oyun bilgileri: 40 Burning Hot</b>\n\nAmusnet’in beş makaralı slot oyununda 40 sabit ödeme çizgisi bulunur. Sonuçlar şansa bağlıdır; bahis tutarını değiştirmek veya beş saniye beklemek doğrulanmış bir kazanma modu açmaz. Yatırdığınız parayı kaybedebilirsiniz. Limit belirleyin, kayıpların peşinden koşmayın.',
+ 'signup_btn': 'Kayıt ol',
+ 'game': '<b>Kayıt oldunuz mu? 40 Burning Hot’u keşfedin!</b>\n\n5 makara. 40 sabit ödeme çizgisi. Sonuçlar şansa bağlıdır; hiçbir bahis sırası veya bekleme süresi kazanmayı garanti etmez.',
  'reminder_offer': 'Dört saatte bir isteğe bağlı hatırlatma almak ister misiniz? İstediğiniz zaman durdurabilirsiniz.',
  'reminder_yes': 'Hatırlatmaları aç', 'reminder_no': 'Hayır, teşekkürler',
  'enabled': 'Hatırlatmalar açıldı. Durdurmak için /stop yazın.',
  'stopped': 'Hatırlatmalar durduruldu.',
- 'reminders': ('Merhaba!', 'Bilgiler hâlâ ilginizi çekiyor mu?', 'Koşulları ve limitlerinizi incelemeyi unutmayın.', 'Kayıt bilgileri yukarıda. Oynamak zorunda değilsiniz.'),
+ 'reminders': ('Merhaba,', 'Selam, çevrim içi misiniz?', 'Xwin hâlâ ilginizi çekiyor mu?', 'Kayıt bilgileri yukarıda.'),
  'test': 'Kendi hatırlatmanızı test etmek için önce bilgi akışını tamamlayın.',
  'stop_btn': 'Hatırlatmaları durdur',
+
 }}
 
 class Store:
@@ -208,8 +207,8 @@ async def button(query:CallbackQuery,bot:Bot):
             store.set(chat,lang=action); c=COPY[action]
             await replace(bot,chat,'welcome',c['welcome'],keyboard(cb(c['interest'],'interest',True)))
         elif stage=='welcome' and action=='interest':
-            store.set(chat,interested=1)
-            await replace(bot,chat,'age',c['age'],keyboard(cb(c['eligible'],'eligible',True),cb(c['decline'],'decline')))
+            store.set(chat,interested=1,eligible=1)
+            await offer(bot,chat)
         elif stage=='age' and action=='eligible':
             store.set(chat,eligible=1)
             await offer(bot,chat)
